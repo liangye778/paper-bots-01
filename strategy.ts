@@ -22,20 +22,21 @@ const CURVE_FEE_BPS = 125n; // 95 + 30 bps charged on curve trades
 const BPS = 10_000n;
 
 // Main-book entry window and filters.
-const MIN_AGE = 5;
+const MIN_AGE = 12;
 const MAX_AGE = 30;
 const MIN_REAL_SOL = 300_000_000n; // 0.3 SOL
 const MAX_REAL_SOL = 30_000_000_000n; // 30 SOL
 const MAX_DEV_BUY = 2_500_000_000n; // 2.5 SOL
-const MAX_BUYERS = 2;
+const MAX_BUYERS = 1;
 const MAIN_BUY = 100_000_000n; // 0.1 SOL
 const MIN_BUY = 5_000_000n; // 0.005 SOL
 const MAX_RUNUP_X = 100n;
 
-// Main-book exits.
-const TAKE_PROFIT_BPS = 11_500n; // value >= 115% of basis
-const STOP_LOSS_BPS = 8_800n; // value <= 88% of basis
-const MAX_HOLD_SLOTS = 10;
+// Main-book exits: first grade showed a 6% win rate with most positions bleeding
+// out to the 10-slot hold, so take profits earlier and cut losses sooner.
+const TAKE_PROFIT_BPS = 11_000n; // value >= 110% of basis
+const STOP_LOSS_BPS = 9_200n; // value <= 92% of basis
+const MAX_HOLD_SLOTS = 6;
 
 // Probe lane: one 0.01 SOL ticket, paced to 30 distinct coins over 6 hours.
 const PROBE_BUY = 10_000_000n; // 0.01 SOL
